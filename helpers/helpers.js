@@ -31,7 +31,7 @@ exports['json-stringify'] = JSON.stringify
 Escape special markdown characters
 */
 function escape (input) {
-  if (typeof input !== 'string') return null
+  if (typeof input !== 'string') return input
   return input.replace(/([*|_])/g, '\\$1')
 }
 
