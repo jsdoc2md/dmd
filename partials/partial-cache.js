@@ -633,7 +633,7 @@ module.exports = [
       '{{~#if html~}}\n' +
       '<code>\n' +
       '\n' +
-      '{{~#link to~}}\n' +
+      '{{~#link to typeArguments=typeArguments~}}\n' +
       '{{#if url~}}\n' +
       '<a href="{{{url}}}">{{#if ../../caption}}{{../../../caption}}{{else}}{{name}}{{/if}}</a>\n' +
       '{{~else~}}\n' +
@@ -644,7 +644,7 @@ module.exports = [
       '</code>\n' +
       '{{~else~}}\n' +
       '\n' +
-      '{{#link to~}}\n' +
+      '{{#link to typeArguments=typeArguments~}}\n' +
       '{{#if url~}}\n' +
       '[<code>{{#if ../../caption}}{{escape ../../../caption}}{{else}}{{escape name}}{{/if}}</code>]({{{url}}})\n' +
       '{{~else~}}\n' +
@@ -657,7 +657,7 @@ module.exports = [
   [
     'linked-type-list',
     '{{#each types~}}\n' +
-      '{{>link to=this html=../html ~}}\n' +
+      '{{>link to=this html=../html typeArguments=true ~}}\n' +
       '{{#unless @last}}{{{../delimiter}}}{{/unless~}}\n' +
       '{{/each}}'
   ]

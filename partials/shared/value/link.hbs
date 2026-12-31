@@ -3,7 +3,7 @@
 {{~#if html~}}
 <code>
 
-{{~#link to~}}
+{{~#link to typeArguments=typeArguments~}}
 {{#if url~}}
 <a href="{{{url}}}">{{#if ../../caption}}{{../../../caption}}{{else}}{{name}}{{/if}}</a>
 {{~else~}}
@@ -14,7 +14,7 @@
 </code>
 {{~else~}}
 
-{{#link to~}}
+{{#link to typeArguments=typeArguments~}}
 {{#if url~}}
 [<code>{{#if ../../caption}}{{escape ../../../caption}}{{else}}{{escape name}}{{/if}}</code>]({{{url}}})
 {{~else~}}
