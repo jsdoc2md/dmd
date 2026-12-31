@@ -205,6 +205,24 @@ function indexChildren (options) {
  * {{/link}}
  */
 function link (longname, options) {
+  // Keep single Array.<Type> links intact. Commas in quoted names,
+  // callbacks or records do not necessarily delimit collection arguments.
+  const splitTypes = options.hash && options.hash.typeArguments && typeof longname === 'string'
+  if (splitTypes && /<[^<>]*[<,]/.test(longname) && !/[(){}"'`]/.test(longname)) {
+    const argument = /[<,]\s*([^<>,\s]+)(?=\s*[,>])/g
+    let match
+    let start = 0
+    let output = ''
+    while ((match = argument.exec(longname))) {
+      const linked = _link(match[1], options)
+      if (!linked.url) continue
+      const end = argument.lastIndex
+      output += options.fn({ name: longname.slice(start, end - match[1].length) })
+      output += options.fn(linked)
+      start = end
+    }
+    if (start) return output + options.fn({ name: longname.slice(start) })
+  }
   return options.fn(_link(longname, options))
 }
 
@@ -241,7 +259,7 @@ function _link (input, options) {
   if (!linked) {
     output = { name: input, url: null }
   } else {
-    output.name = input.replace(namepath, linked.name)
+    output.name = input.replace(namepath, () => linked.name)
     if (isExternal.call(linked)) {
       if (linked.description) {
         output.url = '#' + anchorName.call(linked, options)
